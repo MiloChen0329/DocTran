@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "doctran"
+version = "0.1.0"
+description = "Local document and CAD conversion command-line tool"
+readme = "ReadMe.md"
+requires-python = ">=3.10"
+dependencies = [
+    "ezdxf>=1.4",
+    "markitdown[pdf,docx,pptx,xlsx]>=0.1.0",
+    "openpyxl>=3.1",
+]
+
+[project.scripts]
+doctran = "doctran.cli:main"
+doctran-gui = "doctran.gui:main"
+
+[project.optional-dependencies]
+build = [
+    "pyinstaller>=6.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["doctran*"]
